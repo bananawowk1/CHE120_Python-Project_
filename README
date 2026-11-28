@@ -1,1 +1,4 @@
-HI
+Welcome to undertale-like game building lol
+please check setting.py to use universal things like fps, etc
+while working on everyone's part, please use specific .py file (such as using player.py to build on player movement)
+
