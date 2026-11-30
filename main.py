@@ -10,16 +10,16 @@
 5. Game over
 """
 import pygame
-pygame.init()
-size = [800,1600]
-color = (0,0,0)
-clock = pygame.time.Clock()
+pygame.init()#resetting the game
+size = [1600,1000] #window size
+color = (0,0,0) #bg colour
+clock = pygame.time.Clock() 
 screen = pygame.display.set_mode(size)
-SB = 0
+SB = 0 #game state variable
 while SB == 0:
-    clock.tick(60)
+    clock.tick(60) #fps
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+        if event.type == pygame.QUIT: #if input == quit, game state change to 1(quit)
             SB = 1
     screen.fill(color)
     pygame.display.flip()
