@@ -16,7 +16,7 @@ color = (0,0,0) #bg colour
 clock = pygame.time.Clock() 
 screen = pygame.display.set_mode(size)
 SB = 0 #game state variable
-player_img = pygame.image.load("assets/Na (coloured).png.png").convert_alpha() #loading the character image
+player_img = pygame.image.load("assets/Na (coloured).png").convert_alpha() #loading the character image
 player_img = pygame.transform.scale(player_img, (35,35)) #scaling the character image to 1x1 pixels
 player_rect = player_img.get_rect(center=(size[0] // 2, size[1] // 2)) #location variable for the character image
 

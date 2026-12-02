@@ -11,7 +11,7 @@
 """
 import pygame
 pygame.init()#resetting the game
-size = [1600,1000] #window size
+size = [800, 600] #window size
 color = (0,0,0) #bg colour
 clock = pygame.time.Clock() 
 screen = pygame.display.set_mode(size)
