@@ -3,144 +3,142 @@ Draw the game's screens
 """
 
 import pygame
+pygame.init()
 
+# From main.py (delete when combining!)
+size = [800, 600] #window size
+color = (0,0,0) #bg colour
+screen = pygame.display.set_mode(size)
 
-# Dimensions
-WIDTH = 800
-HEIGHT = 600
+# initilizing the values
+player_hp = 100  # set hp = 100 to start  
+enemy_hp = 100
 
 # Colours
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
-BLUE = (40, 120, 200)
 LIGHT_BLUE = (100, 200, 255)
 
-FIGHT_BUTTON_RECT = pygame.Rect(310, 405, 180, 80)
+# Load images
+beaker_img = pygame.image.load("assets/beaker.png").convert_alpha()
+na_img = pygame.image.load("assets/Na (coloured).png").convert_alpha()
+cl2_img = pygame.image.load("assets/Cl2 (coloured).png",).convert_alpha()
+h2o_plain_img = pygame.image.load("assets/H2O (plain).png").convert_alpha()
+h2o_face_img = pygame.image.load("assets/H2O (face).png",).convert_alpha()
+h2o_angry_img = pygame.image.load("assets/H2O (angry).png").convert_alpha()
+fire_img = pygame.image.load("assets/fire.png").convert_alpha()
+heart_full_img = pygame.image.load("assets/heart (full).png").convert_alpha()
+heart_empty_img = pygame.image.load("assets/heart (empty).png").convert_alpha()
+waterdrop_img = pygame.image.load("assets/waterdrop.png").convert_alpha()
+fightbutton_img = pygame.image.load("assets/fight button.png").convert_alpha()
+watershot_img = pygame.image.load("assets/water shot.png").convert_alpha()
+rectangle_img = pygame.image.load("assets/rectangle.png").convert_alpha()
 
 
-def draw_picture(screen, images, name, x, y, width, height):
+
+# Function for placing image on the screen & resizing
+def draw_picture(screen, image, x, y, width, height):
     """
     Draw an image, resized to the given width and height.
     """
-    picture = images.get(name)
-    if picture is not None:
-        picture = pygame.transform.scale(picture, (width, height))
-        screen.blit(picture, (x,y))
+    image = pygame.transform.scale(image, (width, height))
+    screen.blit(image, (x,y))
 
 
-def draw_text(screen, words, x, y, size = 30, colour = WHITE):
+# Function for placing image on the screen & resizing
+def draw_picture_centered(screen, image, y, width, height):
     """
-    Make text and put it on the screen
+    Draw an image, resized to the given width and height, horizontally centered.
     """
+    image = pygame.transform.scale(image, (width, height))
+    rect = image.get_rect(centerx=screen.get_width() // 2,top=y)
+    screen.blit(image, rect)
+
+
+# Fuction for writing text on the screen
+def draw_text(screen, text, size, y):
+    """
+    Draw text that is horizontally cenetered on the screen
+    """
+    colour = WHITE
+
+    # Render text on screen
     font = pygame.font.Font(None, size)
-    text_image = font.render(words, True, colour)
-    screen.blit(text_image, (x,y))
+    text_screen = font.render(text, True, colour)
+    
+    # Get rectangle and set its horizontal centre to the screen's center
+    text_rect = text_screen.get_rect(centerx=screen.get_width() // 2 , top=y)     
+    
+    # Draw the text onto the screen
+    screen.blit(text_screen, text_rect)
 
 
-def draw_centered_text(screen, words, y, size = 30, colour = WHITE):
-    """
-    Draw horizontally centered text
-    """
-    font = pygame.font.Font(None, size)
-    text_image = font.render(words, True, colour)
-    text_rect = text_image.get_rect(center=(WIDTH // 2, y))
-    screen.blit(text_image, text_rect)
+# Function for initializing screens for different game phases
+def gp_init(gp_num):
 
+    # GP == 0 (dodging phase)
+    if gp_num == 0:
+        screen.fill(BLACK)
 
-def draw_start_screen(screen, images):
-    """Start screen: H2O boss picture and tap-to-continue message."""
-    screen.fill(BLACK)
+        draw_picture(screen, beaker_img, 400, 150, 400, 400)
+        draw_picture(screen, na_img, 400, 150, 35, 35)
 
-    draw_picture(screen, images, "h2o_face", 330, 100, 140, 130)
-    draw_centered_text(screen, "CHEMISTRY UNDERTALE", 330, 56)
-    draw_centered_text(screen, "Tap or press a key to continue", 500, 32, LIGHT_BLUE)
-
-
-def draw_instructions_screen(screen, images):
-    """Instructions and Fight button. main.py handles button clicks."""
-    screen.fill(BLACK)
-
-    draw_centered_text(screen, "HOW TO PLAY", 75, 48)
-    draw_text(screen, "Move Na inside the beaker and collect Cl2.", 100, 155)
-    draw_text(screen, "Avoid the water shot - touching water makes Na explode!", 100, 205, 26)
-    draw_text(screen, "When it's your turn to attack, stop the water drop at the dotted line.", 100, 255, 26)
-    draw_text(screen, "Click, press Space, or press Enter to stop it.", 100, 305, 28, LIGHT_BLUE)
-
-    draw_picture(screen, images, "fight_button", 310, 405, 180, 80)
-
-    draw_centered_text(screen, "Click Fight to begin", 535, 26, LIGHT_BLUE)
-
-
-def draw_health (screen, images, hp):
-    """
-    Draw five hearts
-    """
-
-    draw_text(screen, ("HP: " + str(hp) + "%"), 24, 505, 25)
-
-    for num_hearts in range(5):
-        x = 24 + num_hearts * 34
-
-    if hp >=  (num_hearts + 1) * 20:
-        heart_name = "heart_full"
-    elif hp >= num_hearts * 20 + 10:
-        heart_name = "heart_empty"
-
-    if heart_name == "heart_full" or heart_name == "heart_empty":
-        draw_picture(screen, images, heart_name, x, 535, 30, 30)
-
-
-def draw_beaker_screen(screen, images, player_rect, cl2_rects, hp, water_shot_rect = None, boss_image = "h2o_face"):
-    """
-    Draw the beacker screen
-    """
-    screen.fill(BLACK)
-
-    draw_picture(screen, images, "beaker", 220, 150, 360, 350)
-    draw_picture(screen, images, boss_image, 350, 25, 100, 100)
-
-    if water_shot_rect is not None:
-        if "water_shot" in images:
-            water_image = pygame.transform.scale(
-                images["water_shot"], water_shot_rect.size
-            )
-            screen.blit(water_image, water_shot_rect)
+        if enemy_hp < 30: 
+            draw_picture(screen, h2o_angry_img, 400, 25, 130, 130)
         else:
-            pygame.draw.rect(screen, BLUE, water_shot_rect)
+            draw_picture(screen, h2o_face_img, 400, 25, 130, 130)
 
-    for cl2_rect in cl2_rects:
-        if "cl2" in images:
-            cl2_image = pygame.transform.scale(images["cl2"], cl2_rect.size)
-            screen.blit(cl2_image, cl2_rect)        
+        # Load cl2 and water shot, but make it invisible at first
+        cl2_img_visible = False
+        watershot_img_visible = False
 
-    if "na" in images:
-        na_image = pygame.transform.scale(images["na"], player_rect.size)
-        screen.blit(na_image, player_rect)
+        # When they are visible, draw them onto the screen
+        if cl2_img_visible == True:
+            draw_picture(screen, cl2_img, 400, 100, 35, 35)
+        if watershot_img_visible == True:
+            draw_picture(screen, watershot_img, 400, 150, 200, 200)
 
-    draw_health(screen, images, hp)
+        
+    # GP == 1 (attaking phase)
+    elif gp_num == 1:
+        screen.fill(BLACK)
+        draw_picture_centered(screen, fire_img, 420, 170, 170)
+        draw_picture_centered(screen, rectangle_img, 140, 800, 430)
+        draw_picture_centered(screen, waterdrop_img, 340, 60, 60)
+        if enemy_hp < 30: 
+            draw_picture_centered(screen, h2o_angry_img, 50, 260, 230)
+        else:
+            draw_picture_centered(screen, h2o_face_img, 50, 260, 230)
 
+    # GP == 2 (game over)
+    elif gp_num == 2:
+        draw_text(screen, "GAME OVER", 30, 300)
 
-def draw_fire_screen(screen, images, drop_rect, boss_image="h2o_angry"):
-    """Draw the fire timing screen. main.py moves and stops the water drop."""
-    screen.fill(BLACK)
+# --- PREVIEW CODE (Only runs when you run ui.py directly) ---
+if __name__ == "__main__":
+    pygame.init()
+    
+    current_gp = 0  # Change this to 0, 1, or 2 to start on a different screen
+    running = True
+    clock = pygame.time.Clock()
 
-    # H2O changes expression for this screen.
-    draw_picture(screen, images, boss_image, 350, 25, 100, 100)
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            
+            # Press 0, 1, or 2 to switch between game phases!
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_0:
+                    current_gp = 0
+                elif event.key == pygame.K_1:
+                    current_gp = 1
+                elif event.key == pygame.K_2:
+                    screen.fill(BLACK)  # Clear screen before drawing Game Over text
+                    current_gp = 2
 
-    # Draw the long horizontal bar. - needs to be resized!!!
-    bar = pygame.Rect(125, 250, 550, 90)
-    pygame.draw.rect(screen, (25, 45, 65), bar)
-    pygame.draw.rect(screen, WHITE, bar, 4)
+        gp_init(current_gp)
+        pygame.display.flip()  # Updates the screen so you can see what was drawn
+        clock.tick(60)
 
-    # Draw a dotted vertical target line in the middle of the bar. 
-    target_x = bar.centerx
-    for y in range(bar.top + 7, bar.bottom - 7, 15):
-        pygame.draw.line(screen, WHITE, (target_x, y), (target_x, y + 7), 3)
-
-    # Draw the moving water drop. - needs to be resized 
-    if "water_drop" in images:
-        drop_image = pygame.transform.scale(images["water_drop"], drop_rect.size)
-        screen.blit(drop_image, drop_rect)
-
-    # Fire is centered below the dotted target line. - small fix needed!!!
-    draw_picture(screen, images, "fire", target_x - 45, 370, 90, 90)
+    pygame.quit()
