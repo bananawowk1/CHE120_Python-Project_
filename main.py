@@ -11,16 +11,19 @@
 """
 import pygame
 pygame.init()#resetting the game
-size = [1600,1000] #window size
+size = [800, 600] #window size
 color = (0,0,0) #bg colour
 clock = pygame.time.Clock() 
 screen = pygame.display.set_mode(size)
-SB = 0 #game state variable
-while SB == 0:
+GP = 0 #Game Phase variable
+# 0 = enemy attack, 1 = player turn, 2 = game over
+
+    
+while GP != 2:
     clock.tick(60) #fps
     for event in pygame.event.get():
         if event.type == pygame.QUIT: #if input == quit, game state change to 1(quit)
-            SB = 1
+            GP = 2
     screen.fill(color)
     pygame.display.flip()
 
