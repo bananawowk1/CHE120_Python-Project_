@@ -80,23 +80,22 @@ def gp_init(gp_num):
     if gp_num == 0:
         screen.fill(BLACK)
 
-        draw_picture(screen, beaker_img, 400, 150, 400, 400)
-        draw_picture(screen, na_img, 400, 150, 35, 35)
+        draw_picture_centered(screen, beaker_img, 250, 500, 300)
+        draw_picture_centered(screen, na_img, 400, 30, 30)
 
         if enemy_hp < 30: 
-            draw_picture(screen, h2o_angry_img, 400, 25, 130, 130)
+            draw_picture_centered(screen, h2o_angry_img, 50, 250, 250)
         else:
-            draw_picture(screen, h2o_face_img, 400, 25, 130, 130)
+            draw_picture_centered(screen, h2o_face_img, 60, 180, 150)
 
-        # Load cl2 and water shot, but make it invisible at first
-        cl2_img_visible = False
-        watershot_img_visible = False
+        # cl2 and watershot (invisible at first)
+        cl2_img_visible = True
+        watershot_img_visible = True
 
-        # When they are visible, draw them onto the screen
         if cl2_img_visible == True:
-            draw_picture(screen, cl2_img, 400, 100, 35, 35)
+            draw_picture(screen, cl2_img, 400, 300, 75, 75)
         if watershot_img_visible == True:
-            draw_picture(screen, watershot_img, 400, 150, 200, 200)
+            draw_picture(screen, watershot_img, 0, 150, 800, 210)
 
         
     # GP == 1 (attaking phase)
@@ -104,17 +103,30 @@ def gp_init(gp_num):
         screen.fill(BLACK)
         draw_picture_centered(screen, fire_img, 420, 170, 170)
         draw_picture_centered(screen, rectangle_img, 140, 800, 430)
-        draw_picture_centered(screen, waterdrop_img, 340, 60, 60)
+        draw_picture_centered(screen, waterdrop_img, 345, 55, 55)
         if enemy_hp < 30: 
-            draw_picture_centered(screen, h2o_angry_img, 50, 260, 230)
+            draw_picture_centered(screen, h2o_angry_img, 50, 370, 370)
         else:
             draw_picture_centered(screen, h2o_face_img, 50, 260, 230)
 
     # GP == 2 (game over)
     elif gp_num == 2:
-        draw_text(screen, "GAME OVER", 30, 300)
+        draw_text(screen, "GAME OVER", 100, 200)
 
-# --- PREVIEW CODE (Only runs when you run ui.py directly) ---
+# Display HP
+if player_hp > 90:
+    draw_picture(screen, heart_full_img, 10, 800, 30, 30)
+    draw_picture(screen, heart_full_img, 10, 760, 30, 30)
+    draw_picture(screen, heart_full_img, 10, 720, 30, 30)
+    draw_picture(screen, heart_full_img, 10, 680, 30, 30)
+    draw_picture(screen, heart_full_img, 10, 640, 30, 30)
+
+    # elif player_hp <= 90 and player_hp > 80
+
+
+# --- PREVIEW CODE (only runs when running ui.py directly) ---
+# delete when combining
+
 if __name__ == "__main__":
     pygame.init()
     
@@ -127,16 +139,17 @@ if __name__ == "__main__":
             if event.type == pygame.QUIT:
                 running = False
             
-            # Press 0, 1, or 2 to switch between game phases!
+            # Press 0, 1, or 2 to switch between game phases
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_0:
                     current_gp = 0
                 elif event.key == pygame.K_1:
                     current_gp = 1
                 elif event.key == pygame.K_2:
-                    screen.fill(BLACK)  # Clear screen before drawing Game Over text
+                    screen.fill(BLACK)  
                     current_gp = 2
 
+        
         gp_init(current_gp)
         pygame.display.flip()  # Updates the screen so you can see what was drawn
         clock.tick(60)
