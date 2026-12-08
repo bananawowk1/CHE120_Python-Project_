@@ -229,11 +229,16 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
     elif gp_num == 4:
         # make the background black 
         screen.fill(BLACK)
-        draw_text(screen, "How To Play", 30, 100)
-        draw_text(screen, "WASD: dodge attacks", 20, 200)
-        draw_text(screen, "Collect Cl2 for +25% damage each", 18, 250)
-        draw_text(screen, "SPACE: stop the moving drop", 18, 300)
-        draw_text(screen, "Press any key to continue", 18, 450)
+
+        draw_picture_centered(screen, h2o_plain_img, 30, 140, 120)
+
+        draw_text(screen, "How To Play", 30, 170)
+        draw_text(screen, "Use WASD to move & dodge attacks.", 15, 250)
+        draw_text(screen, "Collect Cl2 for +25% damage ", 15, 300)
+        draw_text(screen, "on your next attack.", 15, 320)
+        draw_text(screen, "Press SPACE on the fire to", 15, 370)
+        draw_text(screen, "stop the waterdrop and attack.", 15, 390)       
+        draw_text(screen, "Press any key or click to continue", 18, 490)
 
 
 
