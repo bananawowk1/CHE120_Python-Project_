@@ -49,9 +49,9 @@ def move_player(player_rect, box):
     if keys[pygame.K_d]:
         player_rect.x += player_speed# same as above but for right movement
     if keys[pygame.K_w]:
-        player_rect.y -= player_speed#same
+        player_rect.y -= player_speed
     if keys[pygame.K_s]:
-        player_rect.y += player_speed#same again lol
+        player_rect.y += player_speed#same mechanism for up and down movement
     player_rect.clamp_ip(box)
 
 def calculate_damage(fire_rect, waterdrop_rect):
