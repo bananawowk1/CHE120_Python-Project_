@@ -14,6 +14,10 @@ screen = pygame.display.set_mode(size)
 player_hp = 100 
 enemy_hp = 100
 
+# initialize yes_button_rect and no_button_rect
+yes_button_rect = None
+no_button_rect = None
+
 # Colours
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
@@ -33,7 +37,8 @@ waterdrop_img = pygame.image.load("assets/waterdrop.png").convert_alpha()
 fightbutton_img = pygame.image.load("assets/fight button.png").convert_alpha()
 watershot_img = pygame.image.load("assets/water shot.png").convert_alpha()
 rectangle_img = pygame.image.load("assets/rectangle.png").convert_alpha()
-
+yes_button_img = pygame.image.load("assets/yes button.png").convert_alpha()
+no_button_img = pygame.image.load("assets/no button.png").convert_alpha()
 
 
 # Function for placing image on the screen & resizing
@@ -63,7 +68,7 @@ def draw_text(screen, text, size, y):
     colour = WHITE
 
     # Render text on screen
-    font = pygame.font.Font(None, size)
+    font = pygame.font.Font("assets/PressStart2P(font).ttf", size)
     text_screen = font.render(text, True, colour)
     
     # Get rectangle and set its horizontal centre to the screen's center
@@ -71,6 +76,25 @@ def draw_text(screen, text, size, y):
     
     # Draw the text onto the screen
     screen.blit(text_screen, text_rect)
+
+
+# Function for getting a rectangle around an image (ignore transparent part, only consider non-transparent part)
+def get_visible_rect (image, x, y, w, h):
+    """
+    Return the rectangle of non-transparent pixels after scaling the image to (w, h) and placing it at (x,y)
+    """
+
+    # resize the image (resized image dimensions = dimensions of the image on the screen)
+    scaled_img = pygame.transform.scale(image, (w, h))
+
+    # scan the image and return a pygame.rect that wraps around the non-transparent pixels, ignoring the transparent part
+    bounds = scaled_img.get_bounding_rect()
+    
+    # match the coordinates of bounds to the actual image on the screen
+    bounds.x += x
+    bounds.y += y
+
+    return bounds
 
 
 # Funciton for drawing hearts (hp)
@@ -110,9 +134,12 @@ def draw_hp(screen, player_hp):
                 draw_picture(screen, heart_empty_img, 170, 10, 30, 30)        
             else:     
                 draw_picture(screen, heart_full_img, 170, 10, 30, 30)        
-    
+
+
+
 
 # Function for initializing screens for different game phases
+# Call this function when the game phase is changed !!
 def gp_init(gp_num):
 
     # GP == 0 (dodging phase)
@@ -166,16 +193,54 @@ def gp_init(gp_num):
 
     # GP == 2 (game over)
     elif gp_num == 2:
-        draw_text(screen, "GAME OVER", 100, 200)
+        # make the background black 
+        screen.fill(BLACK)
+
+        # draw texts
+        draw_text(screen, "GAME OVER", 70, 200)
+        draw_text(screen, "Play again?", 32, 330)
+
+        # draw yes/no buttons
+        draw_picture(screen, yes_button_img, 230, 400, 150, 120)
+        draw_picture(screen, no_button_img, 410, 400, 150, 120)
+
+        global yes_button_rect
+        global no_button_rect
+
+        yes_button_rect = get_visible_rect(yes_button_img, 230, 400, 150, 120)
+        no_button_rect = get_visible_rect(no_button_img, 410, 400, 150, 120)
+        
+
+    # GP == 3 (start screen)
+    elif gp_num == 3:
+
+        # make the background black 
+        screen.fill(BLACK)
+
+        # draw H2O
+        draw_picture_centered(screen, h2o_plain_img, 50, 260, 230)
+
+        # draw text
+        draw_text(screen, "Chemistry", 60, 300)
+        draw_text(screen, "Undertale", 60, 380)
+        draw_text(screen, "Press any key or click to start", 20, 500)
+
+    # GP == 4 (inscruction)
+    elif gp_num == 4:
+        # make the background black 
+        screen.fill(BLACK)
+        draw_text(screen, "How To Play", 30, 300)
+
+
 
 
 # --- PREVIEW CODE (only runs when running ui.py directly) ---
-# delete when combining
+# delete repetitive part when combining
 
 if __name__ == "__main__":
     pygame.init()
     
-    current_gp = 0  # Change this to 0, 1, or 2 to start on a different screen
+    GP = 0  # Change this to 0, 1, or 2 to start on a different screen
     running = True
     clock = pygame.time.Clock()
 
@@ -183,19 +248,24 @@ if __name__ == "__main__":
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-            
+            if GP == 2 and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if no_button_rect.collidepoint(event.pos) == True:
+                    running = False    
+
+          
             # Press 0, 1, or 2 to switch between game phases
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_0:
-                    current_gp = 0
+                    GP = 0
                 elif event.key == pygame.K_1:
-                    current_gp = 1
+                    GP = 1
                 elif event.key == pygame.K_2:
-                    screen.fill(BLACK)  
-                    current_gp = 2
-
-        
-        gp_init(current_gp)
+                    GP = 2
+                elif event.key == pygame.K_3:
+                    GP = 3
+                elif event.key == pygame.K_4:
+                    GP = 4
+        gp_init(GP)
         pygame.display.flip()  # Updates the screen so you can see what was drawn
         clock.tick(60)
 
