@@ -83,7 +83,7 @@ def main():
             ui.draw_text(screen, f'Cl2: {boss["electrons_collected"]}  Boss HP: {enemy_hp}', 15, 12+35)
         elif GP == 1:
             screen.blit(player.rect_img, bar)
-            screen.blit(player.fire_img, fire)
+            # screen.blit(player.fire_img, fire)
             screen.blit(drop_img, drop)
             ui.draw_text(screen, f'Boss HP: {enemy_hp}', 15, 12+35)
             if result is not None:

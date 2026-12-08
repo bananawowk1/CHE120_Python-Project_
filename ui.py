@@ -21,7 +21,7 @@ WHITE = (255, 255, 255)
 LIGHT_BLUE = (100, 200, 255)
 
 # Load images
-beaker_img = pygame.image.load("assets/beaker(2).png").convert_alpha()
+beaker_img = pygame.image.load("assets/beaker.png").convert_alpha()
 na_img = pygame.image.load("assets/Na (coloured).png").convert_alpha()
 cl2_img = pygame.image.load("assets/Cl2 (coloured).png",).convert_alpha()
 h2o_plain_img = pygame.image.load("assets/H2O (plain).png").convert_alpha()
@@ -153,9 +153,9 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
 
         # draw H2O 
         if enemy_hp < 30: 
-            draw_picture_centered(screen, h2o_angry_img, 50, 250, 250)
+            draw_picture_centered(screen, h2o_angry_img, 85, 250, 250)
         else:
-            draw_picture_centered(screen, h2o_face_img, 60, 180, 150)
+            draw_picture_centered(screen, h2o_face_img, 95, 180, 150)
 
         # draw cl2 and watershot (invisible at first)
         cl2_img_visible = False
@@ -182,9 +182,9 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
         
         # draw H2O
         if enemy_hp < 30: 
-            draw_picture_centered(screen, h2o_angry_img, 50, 370, 370)
+            draw_picture_centered(screen, h2o_angry_img, 85, 370, 370)
         else:
-            draw_picture_centered(screen, h2o_face_img, 50, 260, 230)
+            draw_picture_centered(screen, h2o_face_img, 90, 260, 230)
     
         # draw hp 
         draw_hp (screen, player_hp)
