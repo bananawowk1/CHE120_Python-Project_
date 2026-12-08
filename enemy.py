@@ -449,7 +449,7 @@ def update_boss_attack(state, dt, player_hitbox):
     return damage
 
 
-def draw_boss_attack(state, screen):
+def draw_boss_attack(state, screen, pickup_image=None):
     """Draw attack effects on the screen provided by the main game."""
     box = state["battle_box"]
     # Clip effects so nothing draws outside the battle box.
@@ -510,12 +510,12 @@ def draw_boss_attack(state, screen):
 
     electron = state["electron"]
     if electron["visible"] and not electron["collected"]:
-        pygame.draw.circle(
-            screen,
-            (100, 255, 150),
-            (electron["x"], electron["y"]),
-            electron["radius"]
-        )
+        # Use the group's Cl2 artwork for the collectible.
+        if pickup_image is None:
+            pygame.draw.circle(screen, (100, 255, 150), (electron["x"], electron["y"]), electron["radius"])
+        else:
+            image = pygame.transform.scale(pickup_image, (24, 24))
+            screen.blit(image, image.get_rect(center=(electron["x"], electron["y"])))
 
     # Restore the main game's clipping before drawing the arena border.
     screen.set_clip(previous_clip)

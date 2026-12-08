@@ -5,10 +5,7 @@ Draw the game's screens
 import pygame
 pygame.init()
 
-# From main.py (delete when combining!)
-size = [800, 600] #window size
-color = (0,0,0) #bg colour
-screen = pygame.display.set_mode(size)
+from setting import screen
 
 # initialize the hp of the player and the enemy to 100
 player_hp = 100 
@@ -140,7 +137,7 @@ def draw_hp(screen, player_hp):
 
 # Function for initializing screens for different game phases
 # Call this function when the game phase is changed !!
-def gp_init(gp_num):
+def gp_init(gp_num, player_hp=100, enemy_hp=100):
 
     # GP == 0 (dodging phase)
     if gp_num == 0:
@@ -150,7 +147,7 @@ def gp_init(gp_num):
 
         # draw beaker and na 
         draw_picture_centered(screen, beaker_img, 250, 500, 300)
-        draw_picture_centered(screen, na_img, 400, 30, 30)
+        # Player is drawn by main.py.
 
         # draw H2O 
         if enemy_hp < 30: 
@@ -178,8 +175,8 @@ def gp_init(gp_num):
 
         # draw fire, rectangle, and waterdrop
         draw_picture_centered(screen, fire_img, 420, 170, 170)
-        draw_picture_centered(screen, rectangle_img, 140, 800, 430)
-        draw_picture_centered(screen, waterdrop_img, 345, 55, 55)
+        # Timing bar is drawn by main.py.
+        # Moving waterdrop is drawn by main.py.
         
         # draw H2O
         if enemy_hp < 30: 
@@ -229,7 +226,11 @@ def gp_init(gp_num):
     elif gp_num == 4:
         # make the background black 
         screen.fill(BLACK)
-        draw_text(screen, "How To Play", 30, 300)
+        draw_text(screen, "How To Play", 30, 100)
+        draw_text(screen, "WASD: dodge attacks", 20, 200)
+        draw_text(screen, "Collect Cl2 for +25% damage each", 18, 250)
+        draw_text(screen, "SPACE: stop the moving drop", 18, 300)
+        draw_text(screen, "Press any key to continue", 18, 450)
 
 
 
