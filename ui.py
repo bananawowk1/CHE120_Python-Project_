@@ -24,7 +24,7 @@ WHITE = (255, 255, 255)
 LIGHT_BLUE = (100, 200, 255)
 
 # Load images
-beaker_img = pygame.image.load("assets/beaker.png").convert_alpha()
+beaker_img = pygame.image.load("assets/beaker(2).png").convert_alpha()
 na_img = pygame.image.load("assets/Na (coloured).png").convert_alpha()
 cl2_img = pygame.image.load("assets/Cl2 (coloured).png",).convert_alpha()
 h2o_plain_img = pygame.image.load("assets/H2O (plain).png").convert_alpha()
@@ -138,6 +138,8 @@ def draw_hp(screen, player_hp):
 
 
 
+
+
 # Function for initializing screens for different game phases
 # Call this function when the game phase is changed !!
 def gp_init(gp_num):
@@ -193,6 +195,10 @@ def gp_init(gp_num):
 
     # GP == 2 (game over)
     elif gp_num == 2:
+        # global declaration so it can be used in other parts of the code as well
+        global yes_button_rect
+        global no_button_rect
+        
         # make the background black 
         screen.fill(BLACK)
 
@@ -203,9 +209,6 @@ def gp_init(gp_num):
         # draw yes/no buttons
         draw_picture(screen, yes_button_img, 230, 400, 150, 120)
         draw_picture(screen, no_button_img, 410, 400, 150, 120)
-
-        global yes_button_rect
-        global no_button_rect
 
         yes_button_rect = get_visible_rect(yes_button_img, 230, 400, 150, 120)
         no_button_rect = get_visible_rect(no_button_img, 410, 400, 150, 120)
