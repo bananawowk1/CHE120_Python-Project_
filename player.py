@@ -8,11 +8,11 @@ from setting import size, color, clock, screen
 
 
 #player image setting
-player_img = pygame.image.load("assets/Na (coloured).png").convert_alpha() #[SK]oading the character image
+player_img = pygame.image.load("assets/Na (coloured).png").convert_alpha() #[SK]loading the character image
 player_img = pygame.transform.scale(player_img, (35,35)) #[SK]scaling the character image to 35x35 pixels
 player_rect = player_img.get_rect(center=(size[0] // 2, size[1] // 2)) #[SK]location variable for the character image
 
-player_speed = 5 #speed variable for the character image
+player_speed = 5 #[SK]speed variable for the character image
 
 #UI image load
 rect_img = pygame.image.load("assets/rectangle.png").convert_alpha() #[SK]loading the rectangle image
@@ -30,7 +30,7 @@ waterdrop_rect = waterdrop_img.get_rect(midleft = rect_box.midleft) #[SK]locatio
 
 
 
-waterdrop_speed = 10
+waterdrop_speed = 10#[SK]speed variable for the waterdrop image
 
 
 def move_player(player_rect, box):
@@ -55,12 +55,12 @@ def calculate_damage(fire_rect, waterdrop_rect):
         damage = 0 #[SK]if the distance is more than 60 pixels, damage = 0
     return damage
 
-def move_waterdrop(waterdrop_rect, rect_box):#Function to move the waterdrop across the screen(Horizontal movement) with consistent speed
+def move_waterdrop(waterdrop_rect, rect_box):#[SK]Function to move the waterdrop across the screen(Horizontal movement) with consistent speed
     waterdrop_rect.x += waterdrop_speed
     if waterdrop_rect.right >= rect_box.right:
         waterdrop_rect.right = rect_box.right
         return True
     return False
 
-def reset_waterdrop(waterdrop_rect, rect_box):#[Reset the waterdrop to the left side of the rectangle image]
+def reset_waterdrop(waterdrop_rect, rect_box):#[SK]Reset the waterdrop to the left side of the rectangle image]
     waterdrop_rect.midleft = rect_box.midleft
