@@ -5,7 +5,7 @@ import enemy
 import ui
 
 # One game loop controls all phases and shared health values.
-pygame.display.set_caption('Chemistry Undertale')
+pygame.display.set_caption('Unstable')
 box = pygame.Rect(200, 300, 400, 230)
 player_img = player.player_img
 player_rect = player.player_rect
