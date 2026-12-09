@@ -1,3 +1,6 @@
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#AA mainly worked on this file, SP and SK setted up the basis
+
 import pygame
 from setting import screen, clock
 import player

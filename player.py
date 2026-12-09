@@ -1,14 +1,5 @@
-"""game process
-1. start game
-2. reset the game
-3. Set up the game(popping up the game window
-4. Begin the main event.
-- Set FPS
-- Collect inputs
--update the screen
-- Check for game over
-5. Game over
-"""
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#SK mainly worked on this file, AA editted to connect with the main.py
 import pygame
 
 WHITE = (255, 255, 255)    
@@ -18,7 +9,7 @@ from setting import size, color, clock, screen
 
 #player image setting
 player_img = pygame.image.load("assets/Na (coloured).png").convert_alpha() #loading the character image
-player_img = pygame.transform.scale(player_img, (35,35)) #scaling the character image to 1x1 pixels
+player_img = pygame.transform.scale(player_img, (35,35)) #scaling the character image to 35x35 pixels
 player_rect = player_img.get_rect(center=(size[0] // 2, size[1] // 2)) #location variable for the character image
 
 player_speed = 5 #speed variable for the character image
@@ -28,7 +19,7 @@ rect_img = pygame.image.load("assets/rectangle.png").convert_alpha() #loading th
 fire_img = pygame.image.load("assets/fire.png").convert_alpha() #loading the fire image
 waterdrop_img = pygame.image.load("assets/waterdrop.png").convert_alpha() #loading the waterdrop image
 
-rect_img = pygame.transform.scale(rect_img, (640, 60)) #scaling the rectangle image to 800x60 pixels
+rect_img = pygame.transform.scale(rect_img, (640, 60)) #scaling the rectangle image to 640x60 pixels
 fire_img = pygame.transform.scale(fire_img, (60, 80)) #scaling the fire image to 60x80 pixels
 waterdrop_img = pygame.transform.scale(waterdrop_img, (30, 45)) #scaling the waterdrop image to 30x45 pixels
 

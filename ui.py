@@ -1,3 +1,5 @@
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#SP mainly worked on this file, AA editted to connect with the main.py
 """
 Draw the game's screens
 """
