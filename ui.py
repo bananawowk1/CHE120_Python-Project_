@@ -223,8 +223,7 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
         draw_picture_centered(screen, h2o_plain_img, 50, 260, 230)
 
         # draw text
-        #draw_text(screen, "Chemistry", 60, 300)
-        draw_text(screen, "Unstable", 60, 330)
+        draw_text(screen, "Unstable", 80, 300)
         draw_text(screen, "Press any key or click to start", 20, 500)
 
     # GP == 4 (inscruction)
