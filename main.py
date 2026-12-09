@@ -1,3 +1,6 @@
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#AA mainly worked on this file, SP and SK setted up the basis
+
 import pygame
 from setting import screen, clock
 import player
@@ -5,7 +8,7 @@ import enemy
 import ui
 
 # One game loop controls all phases and shared health values.
-pygame.display.set_caption('Chemistry Undertale')
+pygame.display.set_caption('Unstable')
 box = pygame.Rect(200, 300, 400, 230)
 player_img = player.player_img
 player_rect = player.player_rect
@@ -36,7 +39,7 @@ def main():
                 GP = 4
             elif GP == 4 and event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
                 GP = 0
-            elif GP == 1 and event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and result is None:
+            elif GP == 1 and event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and result is None: #[SK]run player attack phase
                 base = player.calculate_damage(fire, drop)
                 damage = enemy.start_next_attack(boss, base)
                 enemy_hp = max(0, enemy_hp - damage)
@@ -83,7 +86,7 @@ def main():
             ui.draw_text(screen, f'Cl2: {boss["electrons_collected"]}  Boss HP: {enemy_hp}', 15, 12+35)
         elif GP == 1:
             screen.blit(player.rect_img, bar)
-            screen.blit(player.fire_img, fire)
+            # screen.blit(player.fire_img, fire)
             screen.blit(drop_img, drop)
             ui.draw_text(screen, f'Boss HP: {enemy_hp}', 15, 12+35)
             if result is not None:

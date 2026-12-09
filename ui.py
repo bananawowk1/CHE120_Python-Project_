@@ -1,3 +1,5 @@
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#SP mainly worked on this file, AA editted to connect with the main.py
 """
 Draw the game's screens
 """
@@ -135,6 +137,8 @@ def draw_hp(screen, player_hp):
 
 
 
+
+
 # Function for initializing screens for different game phases
 # Call this function when the game phase is changed !!
 def gp_init(gp_num, player_hp=100, enemy_hp=100):
@@ -151,9 +155,9 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
 
         # draw H2O 
         if enemy_hp < 30: 
-            draw_picture_centered(screen, h2o_angry_img, 50, 250, 250)
+            draw_picture_centered(screen, h2o_angry_img, 85, 250, 250)
         else:
-            draw_picture_centered(screen, h2o_face_img, 60, 180, 150)
+            draw_picture_centered(screen, h2o_face_img, 95, 180, 150)
 
         # draw cl2 and watershot (invisible at first)
         cl2_img_visible = False
@@ -180,9 +184,9 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
         
         # draw H2O
         if enemy_hp < 30: 
-            draw_picture_centered(screen, h2o_angry_img, 50, 370, 370)
+            draw_picture_centered(screen, h2o_angry_img, 85, 370, 370)
         else:
-            draw_picture_centered(screen, h2o_face_img, 50, 260, 230)
+            draw_picture_centered(screen, h2o_face_img, 90, 260, 230)
     
         # draw hp 
         draw_hp (screen, player_hp)
@@ -190,6 +194,10 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
 
     # GP == 2 (game over)
     elif gp_num == 2:
+        # global declaration so it can be used in other parts of the code as well
+        global yes_button_rect
+        global no_button_rect
+        
         # make the background black 
         screen.fill(BLACK)
 
@@ -200,9 +208,6 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
         # draw yes/no buttons
         draw_picture(screen, yes_button_img, 230, 400, 150, 120)
         draw_picture(screen, no_button_img, 410, 400, 150, 120)
-
-        global yes_button_rect
-        global no_button_rect
 
         yes_button_rect = get_visible_rect(yes_button_img, 230, 400, 150, 120)
         no_button_rect = get_visible_rect(no_button_img, 410, 400, 150, 120)
@@ -218,19 +223,23 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
         draw_picture_centered(screen, h2o_plain_img, 50, 260, 230)
 
         # draw text
-        draw_text(screen, "Chemistry", 60, 300)
-        draw_text(screen, "Undertale", 60, 380)
+        draw_text(screen, "Unstable", 80, 300)
         draw_text(screen, "Press any key or click to start", 20, 500)
 
     # GP == 4 (inscruction)
     elif gp_num == 4:
         # make the background black 
         screen.fill(BLACK)
-        draw_text(screen, "How To Play", 30, 100)
-        draw_text(screen, "WASD: dodge attacks", 20, 200)
-        draw_text(screen, "Collect Cl2 for +25% damage each", 18, 250)
-        draw_text(screen, "SPACE: stop the moving drop", 18, 300)
-        draw_text(screen, "Press any key to continue", 18, 450)
+
+        draw_picture_centered(screen, h2o_plain_img, 30, 140, 120)
+
+        draw_text(screen, "How To Play", 30, 170)
+        draw_text(screen, "Use WASD to move & dodge attacks.", 15, 250)
+        draw_text(screen, "Collect Cl2 for +25% damage ", 15, 300)
+        draw_text(screen, "on your next attack.", 15, 320)
+        draw_text(screen, "Press SPACE on the fire to", 15, 370)
+        draw_text(screen, "stop the waterdrop and attack.", 15, 390)       
+        draw_text(screen, "Press any key or click to continue", 18, 490)
 
 
 

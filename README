@@ -1,4 +1,15 @@
-Welcome to undertale-like game building lol
-please check setting.py to use universal things like fps, etc
-while working on everyone's part, please use specific .py file (such as using player.py to build on player movement)
+Welcome to Unstable
+This game is 2D bullet-dodging game which has player phase and enemy phase. 
+In player phase, you will be pressing SPACE at the right time to maximize damage,
+In enemy phase, you will be dodging enemy attack by WASD.
 
+To play, download every files and put all of the files in one folder.
+After putting all files in one folder, run the main.py
+
+
+Enjoy!
+Credit:
+Sookyum Kim
+Sienna Park
+Preetendra Behura
+Atakan AKTAS

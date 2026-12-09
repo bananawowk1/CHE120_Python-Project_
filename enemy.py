@@ -1,3 +1,11 @@
+#<<<<<<< HEAD
+#=======
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#PB mainly worked on this file, AA editted to connect with the main.py
+
+# math is used for aiming bullets; random chooses attack positions and delays.
+import math
+#>>>>>>> b6e0316df8f251b2967846894031185fb36ea76c
 import random
 
 import pygame
