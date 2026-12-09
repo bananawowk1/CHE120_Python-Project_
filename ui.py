@@ -7,20 +7,19 @@ pygame.init()
 
 from setting import screen
 
-# initialize the hp of the player and the enemy to 100
+# [SP] Initialize the hp of the player and the enemy to 100 so both start at full HP
 player_hp = 100 
 enemy_hp = 100
 
-# initialize yes_button_rect and no_button_rect
+# [SP] Create yes_button_rect and no_button_rect and start them as None (becuase they are only created on the game over screen)
 yes_button_rect = None
 no_button_rect = None
 
-# Colours
+# [SP] Colours so it can be used in the code later 
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
-LIGHT_BLUE = (100, 200, 255)
 
-# Load images
+# [SP] Load images & .convert_aplpha() for transparent background
 beaker_img = pygame.image.load("assets/beaker.png").convert_alpha()
 na_img = pygame.image.load("assets/Na (coloured).png").convert_alpha()
 cl2_img = pygame.image.load("assets/Cl2 (coloured).png",).convert_alpha()
@@ -38,7 +37,7 @@ yes_button_img = pygame.image.load("assets/yes button.png").convert_alpha()
 no_button_img = pygame.image.load("assets/no button.png").convert_alpha()
 
 
-# Function for placing image on the screen & resizing
+# [SP] Function for placing image on the screen & resizing
 def draw_picture(screen, image, x, y, width, height):
     """
     Draw an image, resized to the given width and height.
@@ -47,7 +46,7 @@ def draw_picture(screen, image, x, y, width, height):
     screen.blit(image, (x,y))
 
 
-# Function for placing image on the screen & resizing
+# [SP] Function for placing image on the horizontal center of the screen & resizing
 def draw_picture_centered(screen, image, y, width, height):
     """
     Draw an image, resized to the given width and height, horizontally centered.
@@ -57,7 +56,7 @@ def draw_picture_centered(screen, image, y, width, height):
     screen.blit(image, rect)
 
 
-# Fuction for writing text on the screen
+# [SP] Fuction for writing text on the horizontal center of the screen
 def draw_text(screen, text, size, y):
     """
     Draw text that is horizontally cenetered on the screen
@@ -75,7 +74,7 @@ def draw_text(screen, text, size, y):
     screen.blit(text_screen, text_rect)
 
 
-# Function for getting a rectangle around an image (ignore transparent part, only consider non-transparent part)
+# [SP] Function for getting a rectangle around an image (ignore transparent part, only consider non-transparent part)
 def get_visible_rect (image, x, y, w, h):
     """
     Return the rectangle of non-transparent pixels after scaling the image to (w, h) and placing it at (x,y)
@@ -94,7 +93,7 @@ def get_visible_rect (image, x, y, w, h):
     return bounds
 
 
-# Funciton for drawing hearts (hp)
+# [SP] Funciton for drawing hearts (player hp)
 def draw_hp(screen, player_hp):
 
     # first heart
@@ -137,7 +136,7 @@ def draw_hp(screen, player_hp):
 
 
 
-# Function for initializing screens for different game phases
+# [SP] Function for initializing screen layouts for different game phases whenever the phase changes.
 # Call this function when the game phase is changed !!
 def gp_init(gp_num, player_hp=100, enemy_hp=100):
 
@@ -242,8 +241,7 @@ def gp_init(gp_num, player_hp=100, enemy_hp=100):
 
 
 
-# --- PREVIEW CODE (only runs when running ui.py directly) ---
-# delete repetitive part when combining
+# [SP] --- PREVIEW CODE (only runs when running ui.py directly) ---
 
 if __name__ == "__main__":
     pygame.init()
