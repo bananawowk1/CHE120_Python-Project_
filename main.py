@@ -1,9 +1,12 @@
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#AA mainly worked on this file, SP and SK setted up the basis
+# [AA] Import the modules needed to run the complete game.
 import pygame
 from setting import screen, clock
 import player
 import enemy
 import ui
-
+# [AA] Use shared screen and clock settings for all game modules.
 # One game loop controls all phases and shared health values.
 pygame.display.set_caption('Unstable')
 box = pygame.Rect(200, 300, 400, 230)
@@ -13,20 +16,20 @@ bar = player.rect_box
 drop_img = player.waterdrop_img
 drop = player.waterdrop_rect
 fire = player.fire_rect
-
+# [AA] Reset the game state before starting a new game.
 def reset_game():
     player_rect.center = box.center
     player.reset_waterdrop(drop, bar)
     return enemy.initialize_boss_attack(box), 100, 100
-
-def main():
+# [AA] Initialize the boss, health values and game phase.
+    def main():
     boss, player_hp, enemy_hp = reset_game()
     GP = 3
     running = True
     result = None
     result_time = 0
     finished_time = None
-    while running:
+    while running: # [AA] Keep the game running and update its state.
         dt = min(clock.tick(60) / 1000, 0.1)
         now = pygame.time.get_ticks()
         for event in pygame.event.get():
@@ -36,7 +39,7 @@ def main():
                 GP = 4
             elif GP == 4 and event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
                 GP = 0
-            elif GP == 1 and event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and result is None:
+            elif GP == 1 and event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and result is None: #[SK]run player attack phase
                 base = player.calculate_damage(fire, drop)
                 damage = enemy.start_next_attack(boss, base)
                 enemy_hp = max(0, enemy_hp - damage)
@@ -50,7 +53,7 @@ def main():
                     GP = 3
                 elif ui.no_button_rect and ui.no_button_rect.collidepoint(event.pos):
                     running = False
-        if not running:
+        if not running: # [AA] Exit the main loop when the game is closed.
             break
         if GP == 0:
             player.move_player(player_rect, box)

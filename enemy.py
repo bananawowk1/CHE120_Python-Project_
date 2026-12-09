@@ -1,39 +1,45 @@
+#<<<<<<< HEAD
+#=======
+#Sookyum Kim(SK), Sienna Park(SP), Preetendra Behura (PB), and Atakan AKTAS(AA)
+#PB mainly worked on this file, AA editted to connect with the main.py
+
 # math is used for aiming bullets; random chooses attack positions and delays.
 import math
+#>>>>>>> b6e0316df8f251b2967846894031185fb36ea76c
 import random
 
-# Pygame is used for rectangles, collision checks, and drawing.
 import pygame
 
 
+# Player damage increases by 25% for each electron collected during the turn
 def calculate_attack_damage(base_damage, stored_electrons):
-    """Increase player damage by 25% for each electron collected."""
+    """Increase the player's damage based on collected electrons."""
     multiplier = 1 + (0.25 * stored_electrons)
-    return round(base_damage * multiplier)  # Return a whole-number damage value.
+    return round(base_damage * multiplier)
 
 
+# Creating Electrons and Bullets
 def create_bullet(x, y, vx, vy, color="red", radius=5):
-    """Make one bullet using a dictionary instead of a Bullet class."""
+    """Create a bullet and its movement and drawing settings."""
     return {
-        "x": x,          # Current horizontal position.
-        "y": y,          # Current vertical position.
-        "vx": vx,        # Horizontal speed in pixels per second.
-        "vy": vy,        # Vertical speed in pixels per second.
-        "color": color,  # Pygame color used when drawing it.
-        "radius": radius # Also used for drawing and collision size.
+        "x": x,
+        "y": y,
+        "vx": vx,
+        "vy": vy,
+        "color": color,
+        "radius": radius
     }
 
 
 def create_electron(x, y):
-    """Make one hidden, uncollected electron at the given position."""
+    """Create an electron at the given position."""
     radius = 9
     return {
         "x": x,
         "y": y,
         "radius": radius,
-        "collected": False, # Collected electrons are no longer drawn.
-        "visible": False,   # Attacks turn this on when the electron appears.
-        # This rectangle lets the player's hitbox collect the electron.
+        "collected": False,
+        "visible": False,
         "hitbox": pygame.Rect(
             x - radius,
             y - radius,
@@ -44,87 +50,87 @@ def create_electron(x, y):
 
 
 def initialize_boss_attack(battle_box=None):
-    """Create and return all boss-attack settings and progress."""
+    """Set up for the boss attacks"""
     if battle_box is None:
-        # Use the same centered box as the standalone preview.
         battle_box = pygame.Rect(150, 150, 500, 300)
     else:
-        battle_box = battle_box.copy() # Keep the caller's rectangle unchanged.
+        battle_box = battle_box.copy()
 
-    # Lattice columns are 32 pixels wide; the safe gap uses up to 3 columns.
     lattice_columns = max(1, battle_box.width // 32)
     lattice_gap_columns = min(3, lattice_columns)
 
     return {
-        "battle_box": battle_box, # Arena used to contain bullets and player movement.
-        "bullets": [], # Active bullets currently moving in the arena.
-        "spawn_timer": 0, # Time since the previous regular bullet spawn.
-        "spawn_interval": 0.75, # Default delay for rain-sweep and flood.
-        "fast_spawn_interval": 0.25, # Faster delay for regular rain.
-        "lattice_spawn_interval": 1.25, # Pause between lattice waves.
+        # Attack Settings / State of attacks.
+        "battle_box": battle_box,
+        "bullets": [],
+        "spawn_timer": 0,
+        "spawn_interval": 0.75,
+        "fast_spawn_interval": 0.25,
+        "lattice_spawn_interval": 1.25,
         "attack_styles": ["lattice", "rain", "rain_sweep", "flood"],
-        "attack_index": 0, # Starts the cycle at the first style above.
-        "attack_style": "lattice", # Attack being played right now.
-        "attack_duration": 10, # Length in seconds for timed attacks.
-        "attack_timer": 0, # Time passed in the current boss attack.
-        "attack_finished": False, # Main game uses this to switch turns.
-        "lattice_columns": lattice_columns, # Number of columns in one wall.
-        "lattice_gap_columns": lattice_gap_columns, # Width of the safe gap.
-        "lattice_wave_limit": 5, # Number of lattice walls per turn.
-        "lattice_waves": 0, # Number of walls already created this turn.
-        "lattice_created": False, # True while a lattice wall is falling.
-        "gap_start": random.randint( # Pick the first safe-gap location.
+        "attack_index": 0,
+        "attack_style": "lattice",
+        "attack_duration": 10,
+        "attack_timer": 0,
+        "attack_finished": False,
+
+        # Lattice attacks properties.
+        "lattice_columns": lattice_columns,
+        "lattice_gap_columns": lattice_gap_columns,
+        "lattice_wave_limit": 5,
+        "lattice_waves": 0,
+        "lattice_created": False,
+        "gap_start": random.randint(
             0,
             lattice_columns - lattice_gap_columns
         ),
-        "lattice_electron_x": battle_box.centerx, # Safe x-position for a pickup.
-        "flood_height": 0, # Current height of the rising water.
-        "flood_max_height": int(battle_box.height * 0.7), # Leave room to dodge.
-        "flood_fill_per_drop": 18, # How many pixels each landed drop adds.
-        "flood_damage_timer": 0, # Time spent touching the water.
-        "flood_spawn_timer": 0, # Time until the next flood warning.
-        "flood_warning_timer": 0, # Time the current warning has shown.
-        "flood_warning_interval": 0.25, # Delay before showing a warning.
-        "flood_warning_duration": 0.5, # Warning time before a drop falls.
-        "flood_warning_active": False, # Whether a warning marker is visible.
-        "flood_warning_x": battle_box.centerx, # X-position the marker warns about.
-        "flood_drop_radius": 12, # Larger radius for flood drops.
-        "electron": create_electron(0, 0), # Current electron pickup.
-        "electrons_collected": 0, # Boosts the next player attack.
-        "cation_charge": 2, # Stop offering electrons when charge is gone.
-        "electron_spawn_timer": 0, # Time since the last random pickup.
-        "electron_spawn_interval": random.uniform(1.5, 3.0), # Random pickup delay.
-        "invincibility_duration": 1.0, # Seconds protected after a hit.
-        "invincibility_timer": 0 # Time left in the current protection window.
+        "lattice_electron_x": battle_box.centerx,
+
+        # Flood properties.
+        "flood_height": 0,
+        "flood_max_height": int(battle_box.height * 0.7),
+        "flood_fill_per_drop": 18,
+        "flood_damage_timer": 0,
+        "flood_spawn_timer": 0,
+        "flood_warning_timer": 0,
+        "flood_warning_interval": 0.25,
+        "flood_warning_duration": 0.5,
+        "flood_warning_active": False,
+        "flood_warning_x": battle_box.centerx,
+        "flood_drop_radius": 12,
+
+        # Invincibility frames for player
+        "electron": create_electron(0, 0),
+        "electrons_collected": 0,
+        "cation_charge": 2,
+        "electron_spawn_timer": 0,
+        "electron_spawn_interval": random.uniform(1.5, 3.0),
+        "invincibility_duration": 1.0,
+        "invincibility_timer": 0
     }
 
 
+# The lattice can choose a new safe lane after each wave.
 def random_lattice_gap(state):
-    """Choose a safe-gap start that fits inside the lattice."""
-    return random.randint(
-        0,
-        state["lattice_columns"] - state["lattice_gap_columns"]
-    )
+    """Choose a safe gap that fits inside the lattice."""
+    return random.randint(0, state["lattice_columns"] - state["lattice_gap_columns"])
 
 
 def bullet_hits_player(bullet, player_hitbox):
-    """Check circle-versus-rectangle collision for one bullet."""
-    # Find the point on the player's rectangle nearest to the bullet.
+    """Checks bullet collision to players hitbox"""
+    # Find the point on the player's hitbox nearest to the bullet.
     closest_x = max(player_hitbox.left, min(bullet["x"], player_hitbox.right))
     closest_y = max(player_hitbox.top, min(bullet["y"], player_hitbox.bottom))
     dx = bullet["x"] - closest_x
     dy = bullet["y"] - closest_y
-    # If the distance is smaller than the radius, the bullet touches the player.
     return dx * dx + dy * dy <= bullet["radius"] * bullet["radius"]
 
 
+# Attack pattern  create bullets and add them to the shared list.
 def spawn_rain(state):
-    """Spawn two falling raindrops at different horizontal positions."""
+    """Spawn two falling raindrops at different horizontal positions"""
     box = state["battle_box"]
-    x_positions = random.sample(
-        range(box.left + 10, box.right - 10),
-        2
-    )
+    x_positions = random.sample(range(box.left + 10, box.right - 10),2)
     for x in x_positions:
         state["bullets"].append(create_bullet(
             x, box.top + 5, 0, 280, color=(120, 200, 255)
@@ -132,7 +138,7 @@ def spawn_rain(state):
 
 
 def spawn_lattice(state):
-    """Create one wall of falling bullets, leaving the safe gap open."""
+    """Create wall of falling bullets leaving the safe gap open."""
     if state["lattice_created"]:
         return
     if state["lattice_waves"] >= state["lattice_wave_limit"]:
@@ -142,7 +148,7 @@ def spawn_lattice(state):
     gap_start = state["gap_start"]
     gap_width = state["lattice_gap_columns"]
     gap_center_x = box.left + gap_start * 32 + gap_width * 16
-    state["lattice_electron_x"] = gap_center_x # Place the pickup in this gap.
+    state["lattice_electron_x"] = gap_center_x
 
     electron = state["electron"]
     if electron["visible"] and not electron["collected"]:
@@ -152,7 +158,6 @@ def spawn_lattice(state):
 
     bullet_speed = 300
     for column in range(state["lattice_columns"]):
-        # Skip columns inside the gap so the player has a safe route.
         in_gap = gap_start <= column < gap_start + gap_width
         if not in_gap:
             bullet_x = box.left + column * 32 + 16
@@ -165,12 +170,11 @@ def spawn_lattice(state):
             ))
 
     state["lattice_created"] = True
-    state["lattice_waves"] += 1 # Count this wall toward the five-wave limit.
+    state["lattice_waves"] += 1
 
 
 def update_flood_warning(state, dt):
     if state["flood_warning_active"]:
-        # Count down the warning before creating the actual falling drop.
         state["flood_warning_timer"] += dt
         if state["flood_warning_timer"] >= state["flood_warning_duration"]:
             box = state["battle_box"]
@@ -187,7 +191,6 @@ def update_flood_warning(state, dt):
             state["flood_warning_timer"] = 0
             state["flood_spawn_timer"] = 0
     else:
-        # Choose a random drop lane, then show its warning marker.
         state["flood_spawn_timer"] += dt
         if state["flood_spawn_timer"] >= state["flood_warning_interval"]:
             box = state["battle_box"]
@@ -201,8 +204,8 @@ def update_flood_warning(state, dt):
 
 
 def update_boss_spawning(state, dt):
-    """Create bullets while the current attack is active."""
-    # Lattice ends after its fifth wave; other styles use the time limit.
+    """Create bullets while the current attack is active"""
+    # Lattice lasts for five waves the other attacks use a time limit.
     can_spawn = not state["attack_finished"] and (
         state["attack_timer"] < state["attack_duration"]
         or state["attack_style"] == "lattice"
@@ -214,12 +217,11 @@ def update_boss_spawning(state, dt):
     style = state["attack_style"]
 
     if style == "flood":
-        # Flood drops get a warning before they are created.
         update_flood_warning(state, dt)
         return True
 
+    # Each attack style has delay between bullet spawns.
     state["spawn_timer"] += dt
-    # Choose the delay between bullet spawns for this style.
     if style == "lattice":
         interval = state["lattice_spawn_interval"]
     elif style == "rain":
@@ -230,20 +232,15 @@ def update_boss_spawning(state, dt):
     if state["spawn_timer"] < interval:
         return True
 
-    state["spawn_timer"] = 0 # Start timing the next spawn.
+    state["spawn_timer"] = 0
 
-    # Build the bullets needed for the selected attack.
     if style == "rain":
         spawn_rain(state)
     elif style == "rain_sweep":
-        rain_x = random.randint(box.left + 10, box.right - 10)
+        rain_x = random.randint(box.left + 10, box.right - 10)  #Chooses random values around the box to spawn bullets
         sweep_y = random.randint(box.top + 10, box.bottom - 10)
-        state["bullets"].append(create_bullet(
-            rain_x, box.top + 5, 0, 280, color=(120, 200, 255)
-        ))
-        state["bullets"].append(create_bullet(
-            box.left + 5, sweep_y, 280, 0, color=(120, 200, 255)
-        ))
+        state["bullets"].append(create_bullet(rain_x, box.top + 5, 0, 280, color=(120, 200, 255)))
+        state["bullets"].append(create_bullet(box.left + 5, sweep_y, 280, 0, color=(120, 200, 255)))
     elif style == "lattice":
         spawn_lattice(state)
 
@@ -251,7 +248,7 @@ def update_boss_spawning(state, dt):
 
 
 def update_random_electrons(state, dt, can_spawn):
-    """Occasionally show an electron during rain and rain-sweep attacks."""
+    """Spawn electron during rain and rain-sweep attacks"""
     style = state["attack_style"]
     if style not in ("rain", "rain_sweep") or not can_spawn:
         return
@@ -260,13 +257,11 @@ def update_random_electrons(state, dt, can_spawn):
 
     electron = state["electron"]
     if electron["visible"] and not electron["collected"]:
-        # Keep one available pickup on screen at a time.
         state["electron_spawn_timer"] = 0
         return
 
     state["electron_spawn_timer"] += dt
     if state["electron_spawn_timer"] >= state["electron_spawn_interval"]:
-        # Put the pickup at a random point inside the battle box.
         box = state["battle_box"]
         radius = electron["radius"]
         x = random.randint(box.left + radius, box.right - radius)
@@ -278,7 +273,7 @@ def update_random_electrons(state, dt, can_spawn):
 
 
 def finish_timed_attack(state):
-    """Stop timed attacks when their duration runs out."""
+    """Stop attacks when timer is done"""
     if (
         state["attack_style"] != "lattice"
         and state["attack_timer"] >= state["attack_duration"]
@@ -286,7 +281,6 @@ def finish_timed_attack(state):
     ):
         state["bullets"].clear()
         state["attack_finished"] = True
-        # Cancel a warning if the flood attack has ended.
         state["flood_warning_active"] = False
         state["flood_warning_timer"] = 0
 
@@ -327,10 +321,8 @@ def remove_bullets_and_fill_water(state, hit_bullets):
 
     for bullet in state["bullets"]:
         if bullet in hit_bullets:
-            # A bullet that hit the player should not hit again.
             continue
 
-        # A flood drop disappears into the pool and raises its surface.
         reached_water = (
             state["attack_style"] == "flood"
             and bullet["y"] + bullet["radius"]
@@ -352,12 +344,11 @@ def remove_bullets_and_fill_water(state, hit_bullets):
         if inside_box:
             remaining_bullets.append(bullet)
 
-    # Keep only bullets that are still inside the arena.
     state["bullets"] = remaining_bullets
 
 
 def update_lattice_progress(state):
-    """Show an electron and start the next wave after the bullets clear."""
+    """start the next wave after the bullets clear."""
     if state["attack_style"] != "lattice":
         return
     if not state["lattice_created"] or state["bullets"]:
@@ -375,17 +366,15 @@ def update_lattice_progress(state):
         state["electron"]["visible"] = True
 
     if state["lattice_waves"] < state["lattice_wave_limit"]:
-        # The next wave continues even if the electron was not collected.
         state["gap_start"] = random_lattice_gap(state)
         state["lattice_created"] = False
         state["spawn_timer"] = 0
     else:
-        # Finish only after the fifth wave has cleared.
         state["attack_finished"] = True
 
 
 def spawn_end_of_attack_electron(state):
-    """Offer one optional electron after attacks that do not spawn them mid-attack."""
+    """optional electron after attacks"""
     style = state["attack_style"]
     if style in ("lattice", "rain", "rain_sweep"):
         return
@@ -400,8 +389,8 @@ def spawn_end_of_attack_electron(state):
 
 
 def update_boss_attack(state, dt, player_hitbox):
-    """Update attack state; return damage for the main game to apply to player HP."""
-    # Advance timers and keep the player's hitbox inside the arena.
+    """Update attack state and returns damage to player"""
+    # Update timers and keep the player inside the battle box.
     state["attack_timer"] += dt
     state["invincibility_timer"] = max(
         0,
@@ -409,30 +398,31 @@ def update_boss_attack(state, dt, player_hitbox):
     )
     player_hitbox.clamp_ip(state["battle_box"])
 
+    # Spawn attacks and pickups, then stop timed attacks if their time is up.
     can_spawn = update_boss_spawning(state, dt)
     update_random_electrons(state, dt, can_spawn)
     finish_timed_attack(state)
 
-    # Move every active bullet using this frame's time.
+    # Move bullets and check whether any of them hit the player.
     for bullet in state["bullets"]:
         bullet["x"] += bullet["vx"] * dt
         bullet["y"] += bullet["vy"] * dt
 
-    # Remember which bullets hit so they can be removed below.
     hit_bullets = [
         bullet for bullet in state["bullets"]
         if bullet_hits_player(bullet, player_hitbox)
     ]
 
-    # Flood and bullets share the same invincibility timer.
+    # Apply damage only when invincibility frames are not active.
     damage = update_flood_damage(state, dt, player_hitbox)
     if hit_bullets and state["invincibility_timer"] == 0:
         damage += 10 * len(hit_bullets)
         state["invincibility_timer"] = state["invincibility_duration"]
 
+    # Remove bullets that hit or left the arena, and raise the flood if needed.
     remove_bullets_and_fill_water(state, hit_bullets)
 
-    # Collect an electron when the player's rectangle touches it.
+    # Collect an electron if the player touches its hitbox.
     electron = state["electron"]
     if (
         electron["visible"]
@@ -444,19 +434,25 @@ def update_boss_attack(state, dt, player_hitbox):
         if state["cation_charge"] > 0:
             state["cation_charge"] -= 1
 
+    # See whether the next lattice wave can start or the attack is finished.
     update_lattice_progress(state)
     spawn_end_of_attack_electron(state)
     return damage
 
 
+#<<<<<<< HEAD
+def draw_boss_attack(state, screen):
+    """Draw attack effects on the screen provided by the main game"""
+#=======
 def draw_boss_attack(state, screen, pickup_image=None):
     """Draw attack effects on the screen provided by the main game."""
+#>>>>>>> ce4ef9b487e85027bfa076013d4affe724cafe69
     box = state["battle_box"]
-    # Clip effects so nothing draws outside the battle box.
+    # Clip the effects to the arena without changing the caller's clip region
     previous_clip = screen.get_clip()
     screen.set_clip(box)
 
-    # Draw the filled water pool while the flood attack is active.
+    # Draw the filled water pool while the flood attack is active
     if (
         state["attack_style"] == "flood"
         and not state["attack_finished"]
@@ -528,11 +524,11 @@ def player_is_invincible(state):
 
 
 def start_next_attack(state, base_damage=20):
-    """Advance the attack cycle after the player turn and return attack damage."""
+    """Advance the attack cycle after the player turn and return attack damage"""
     if not state["attack_finished"]:
         raise RuntimeError("The current boss attack has not finished.")
 
-    # Calculate damage using the electrons collected during the last turn.
+    # Use collected electrons for the player's attack
     damage = calculate_attack_damage(
         base_damage,
         state["electrons_collected"]
@@ -540,7 +536,7 @@ def start_next_attack(state, base_damage=20):
     state["electrons_collected"] = 0
     state["cation_charge"] = 2
 
-    # Move to the next attack style, wrapping back to the first one.
+    # Move to the next attack style
     state["attack_index"] = (
         state["attack_index"] + 1
     ) % len(state["attack_styles"])
@@ -550,20 +546,20 @@ def start_next_attack(state, base_damage=20):
     state["bullets"].clear()
     state["spawn_timer"] = 0
 
-    # Reset lattice progress for the next time this style is selected.
+    # Resets lattice progress 
     state["lattice_waves"] = 0
     state["lattice_created"] = False
     state["gap_start"] = random_lattice_gap(state)
     state["lattice_electron_x"] = state["battle_box"].centerx
 
-    # Clear flood-specific state so the next flood begins empty.
+    # Clears the flood 
     state["flood_height"] = 0
     state["flood_damage_timer"] = 0
     state["flood_spawn_timer"] = 0
     state["flood_warning_timer"] = 0
     state["flood_warning_active"] = False
 
-    # Start the next turn with a fresh, hidden electron.
+    # Start the next turn with a new electron.
     state["electron"] = create_electron(0, 0)
     state["electron_spawn_timer"] = 0
     state["electron_spawn_interval"] = random.uniform(1.5, 3.0)
@@ -571,7 +567,7 @@ def start_next_attack(state, base_damage=20):
 
 
 if __name__ == "__main__":
-    # This preview loop runs only when bossattack.py is launched directly.
+    
     pygame.init()
     screen = pygame.display.set_mode((800, 600))
     clock = pygame.time.Clock()
@@ -583,9 +579,10 @@ if __name__ == "__main__":
     running = True
 
     while running:
+        # dt makes movement and timers consistent at different frame rates.
         dt = clock.tick(60) / 1000
 
-        # Handle quitting and the test key for starting the next attack.
+        # Space starts the next attack (represents player attack).
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -614,7 +611,11 @@ if __name__ == "__main__":
 
         player_color = (255, 255, 255)
         # Flash the hitbox green during invincibility frames.
-        if player_is_invincible(boss) and int(boss["invincibility_timer"] * 10) % 2 == 0:
+        flashing = (
+            player_is_invincible(boss)
+            and int(boss["invincibility_timer"] * 10) % 2 == 0
+        )
+        if flashing:
             player_color = (100, 255, 150)
         pygame.draw.rect(screen, player_color, player_hitbox, 2)
 
