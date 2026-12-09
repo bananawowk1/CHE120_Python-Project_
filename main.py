@@ -39,7 +39,7 @@ def main():
                 GP = 4
             elif GP == 4 and event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
                 GP = 0
-            elif GP == 1 and event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and result is None:
+            elif GP == 1 and event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and result is None: #[SK]run player attack phase
                 base = player.calculate_damage(fire, drop)
                 damage = enemy.start_next_attack(boss, base)
                 enemy_hp = max(0, enemy_hp - damage)
